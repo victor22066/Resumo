@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressão Estética</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f5f5f5;
+    color:#333;
+}
+
+header{
+    background:#6a5acd;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+main{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+section{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#6a5acd;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Pressão Estética</h1>
+    <p>Entendendo seus impactos na sociedade e na saúde mental</p>
+</header>
+
+<main>
+
+<section>
+    <h2>O que é Pressão Estética?</h2>
+    <p>
+        A pressão estética é a influência social que leva as pessoas a buscarem
+        padrões de beleza considerados ideais. Esses padrões são frequentemente
+        divulgados pela mídia, redes sociais e indústria da beleza.
+    </p>
+</section>
+
+<section>
+    <h2>Consequências</h2>
+    <ul>
+        <li>Baixa autoestima</li>
+        <li>Ansiedade e depressão</li>
+        <li>Distorção da imagem corporal</li>
+        <li>Distúrbios alimentares</li>
+        <li>Preconceitos e discriminação</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Redes Sociais</h2>
+    <p>
+        O uso excessivo de filtros e imagens editadas pode criar expectativas
+        irreais sobre a aparência física, aumentando a insatisfação corporal.
+    </p>
+</section>
+
+<section>
+    <h2>Como Combater?</h2>
+    <ul>
+        <li>Valorizar a diversidade corporal</li>
+        <li>Desenvolver senso crítico sobre a mídia</li>
+        <li>Buscar apoio psicológico quando necessário</li>
+        <li>Promover respeito e inclusão</li>
+    </ul>
+</section>
+
+</main>
+
+<footer>
+    <p>Projeto Educacional - Pressão Estética</p>
+</footer>
+
+</body>
+</html>
