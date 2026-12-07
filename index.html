@@ -1,103 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pressão Estética</title>
-
-<style>
-body{
-    font-family: Arial, sans-serif;
-    margin:0;
-    background:#f5f5f5;
-    color:#333;
-}
-
-header{
-    background:#6a5acd;
-    color:white;
-    text-align:center;
-    padding:40px;
-}
-
-main{
-    max-width:900px;
-    margin:auto;
-    padding:20px;
-}
-
-section{
-    background:white;
-    padding:20px;
-    margin-bottom:20px;
-    border-radius:10px;
-    box-shadow:0 2px 5px rgba(0,0,0,0.1);
-}
-
-h2{
-    color:#6a5acd;
-}
-
-footer{
-    background:#222;
-    color:white;
-    text-align:center;
-    padding:15px;
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b25">
+<title>Dominó de Exploração</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<main class="app">
+  <header class="top">
+    <div><p class="eyebrow">JOGO DE TABULEIRO • PROTÓTIPO</p><h1>🧭 Dominó de Exploração</h1><p class="sub">Descubra territórios, encontre tesouros e construa sua expedição.</p></div>
+    <button id="newGame" class="btn secondary">↻ Nova partida</button>
+  </header>
 
-<header>
-    <h1>Pressão Estética</h1>
-    <p>Entendendo seus impactos na sociedade e na saúde mental</p>
-</header>
+  <section class="scores">
+    <article class="score blue"><span>🔵 Explorador azul</span><strong id="score0">0 pts</strong><small id="count0">5 peças</small></article>
+    <article class="score red"><span>🔴 Explorador vermelho</span><strong id="score1">0 pts</strong><small id="count1">5 peças</small></article>
+  </section>
 
-<main>
+  <section class="card">
+    <div class="section-head"><div><h2>🌍 Mapa de exploração</h2><p>Selecione um local para tentar explorá-lo.</p></div><span class="tag" id="round">Rodada 1</span></div>
+    <div class="map-wrap">
+      <img src="assets/mapa.png" alt="Mapa original da expedição">
+      <button class="location" data-id="0" data-type="plain" style="left:48%;top:44%" aria-label="Planície central">🌿</button>
+      <button class="location" data-id="1" data-type="plain" style="left:65%;top:65%" aria-label="Planície oriental">🌿</button>
+      <button class="location" data-id="2" data-type="plain" style="left:75%;top:32%" aria-label="Planície nordeste">🌿</button>
+      <button class="location" data-id="3" data-type="mount" style="left:34%;top:25%" aria-label="Cordilheira norte">⛰️</button>
+      <button class="location" data-id="4" data-type="mount" style="left:49%;top:29%" aria-label="Cordilheira central">⛰️</button>
+      <button class="location" data-id="5" data-type="mount" style="left:25%;top:78%" aria-label="Montanhas do sudoeste">⛰️</button>
+      <button class="location" data-id="6" data-type="river" style="left:14%;top:47%" aria-label="Rio ocidental">🌊</button>
+      <button class="location" data-id="7" data-type="river" style="left:83%;top:48%" aria-label="Rio oriental">🌊</button>
+      <button class="location" data-id="8" data-type="coast" style="left:52%;top:8%" aria-label="Costa norte">🏖️</button>
+      <button class="location" data-id="9" data-type="coast" style="left:8%;top:26%" aria-label="Costa noroeste">🏖️</button>
+      <button class="location" data-id="10" data-type="coast" style="left:90%;top:72%" aria-label="Costa sudeste">🏖️</button>
+    </div>
+    <div class="legend"><span>🌿 Planície</span><span>⛰️ Montanha</span><span>🌊 Rio</span><span>🏖️ Costa</span></div>
+    <p class="status" id="mapStatus">Nenhum local selecionado.</p>
+  </section>
 
-<section>
-    <h2>O que é Pressão Estética?</h2>
-    <p>
-        A pressão estética é a influência social que leva as pessoas a buscarem
-        padrões de beleza considerados ideais. Esses padrões são frequentemente
-        divulgados pela mídia, redes sociais e indústria da beleza.
-    </p>
-</section>
+  <section class="card">
+    <div class="section-head"><div><h2 id="turnTitle">Vez do explorador azul</h2><p>Escolha uma peça que tenha o terreno do local selecionado.</p></div><span class="tag" id="stock">Monte: 18</span></div>
+    <div id="hand" class="hand"></div>
+    <div class="controls">
+      <button class="btn primary" id="explore" disabled>Explorar local</button>
+      <button class="btn secondary" id="draw">Comprar peça</button>
+      <button class="btn secondary" id="pass">Passar</button>
+    </div>
+    <p class="hint" id="hint">Selecione uma peça e depois um local do mapa.</p>
+  </section>
 
-<section>
-    <h2>Consequências</h2>
-    <ul>
-        <li>Baixa autoestima</li>
-        <li>Ansiedade e depressão</li>
-        <li>Distorção da imagem corporal</li>
-        <li>Distúrbios alimentares</li>
-        <li>Preconceitos e discriminação</li>
-    </ul>
-</section>
+  <section class="card">
+    <div class="section-head"><h2>📜 Diário da expedição</h2><span class="tag" id="discovered">0 descobertas</span></div>
+    <div id="log" class="log" aria-live="polite">A expedição está pronta.</div>
+  </section>
 
-<section>
-    <h2>Redes Sociais</h2>
-    <p>
-        O uso excessivo de filtros e imagens editadas pode criar expectativas
-        irreais sobre a aparência física, aumentando a insatisfação corporal.
-    </p>
-</section>
-
-<section>
-    <h2>Como Combater?</h2>
-    <ul>
-        <li>Valorizar a diversidade corporal</li>
-        <li>Desenvolver senso crítico sobre a mídia</li>
-        <li>Buscar apoio psicológico quando necessário</li>
-        <li>Promover respeito e inclusão</li>
-    </ul>
-</section>
-
+  <details class="card rules"><summary>📖 Como jogar</summary>
+    <ol>
+      <li>Dois jogadores se alternam no mesmo dispositivo.</li>
+      <li>Cada jogador começa com cinco peças. Cada peça tem dois terrenos.</li>
+      <li>Selecione um local do mapa e uma peça que contenha o tipo de terreno indicado.</li>
+      <li>Explorar um local novo vale 3 pontos. Peças duplas dão 2 pontos extras.</li>
+      <li>Há 24% de chance de encontrar um tesouro, que vale 3 pontos.</li>
+      <li>Se não houver jogada possível, compre uma peça. Se o monte acabar, passe.</li>
+      <li>A partida termina quando um jogador ficar sem peças ou os dois passarem consecutivamente sem peças no monte. Maior pontuação vence.</li>
+    </ol>
+  </details>
+  <section id="end" class="card end" hidden></section>
+  <footer>Protótipo local • Feito para GitHub Pages</footer>
 </main>
-
-<footer>
-    <p>Projeto Educacional - Pressão Estética</p>
-</footer>
-
+<script src="game.js"></script>
 </body>
 </html>
